@@ -1,0 +1,14 @@
+# Documents which files must never enter the agent's context.
+# Enforcement is in .claude/settings.json (permissions.deny) and .claude/hooks/block_secrets.py.
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa*
+*.tfstate
+*.tfstate.*
+*.tfvars

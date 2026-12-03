@@ -1,6 +1,6 @@
 {
   "name": "my-skills",
-  "description": "Cascade development: design-first with UML, test-first (TDD), gated phases, one master doc.",
+  "description": "Cascade development: design-first with UML, test-first (TDD), security built in, gated phases, one master doc.",
   "version": "0.1.0",
   "author": { "name": "slalbertojesus" },
   "license": "MIT"

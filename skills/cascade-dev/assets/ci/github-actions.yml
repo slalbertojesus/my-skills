@@ -1,0 +1,26 @@
+# Gates for the cascade-dev process. Copied by scaffold.py to .github/workflows/gates.yml.
+name: gates
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # --- stack setup and tests (scaffold fills in for --stack; edit as needed) ---
+      # STACK_STEPS
+      - name: Secret scan
+        run: python3 tools/secret_scan.py --all
+      - name: Design gate (no code without an approved spec)
+        run: python3 tools/design_gate.py . --strict
+      - name: Design vs as-built UML
+        if: hashFiles('docs/uml/*.mmd') != ''
+        run: python3 tools/uml_diff.py docs/design docs/uml --strict
+      - name: Master doc is current
+        run: python3 tools/mdoc.py check docs/MASTER.md

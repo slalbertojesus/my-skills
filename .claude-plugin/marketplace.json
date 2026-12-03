@@ -5,7 +5,7 @@
     {
       "name": "my-skills",
       "source": "./",
-      "description": "Cascade development: design-first with UML, test-first (TDD), gated phases, one master doc."
+      "description": "Cascade development: design-first with UML, test-first (TDD), security built in, gated phases, one master doc."
     }
   ]
 }

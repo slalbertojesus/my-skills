@@ -10,7 +10,7 @@ tests/ folder) are treated as the tests of the module whose name they contain.
 For every module with source code, checks:
   1. a spec exists: <specs>/<ModuleName>.md (case-insensitive)
   2. the spec says `Status: approved` (or `Status: implemented`)
-  3. the spec has the sections: Responsibility, Interface, Dependencies, Design (UML), Tests
+  3. the spec has the sections: Responsibility, Interface, Dependencies, Security, Design (UML), Tests
   4. the spec contains at least one ```mermaid diagram or links a .mmd file
   5. a test project or test folder for the module exists
 
@@ -25,7 +25,7 @@ from pathlib import Path
 
 PROJECT_FILES = ("*.csproj", "pyproject.toml", "package.json", "go.mod", "Cargo.toml", "pom.xml", "build.gradle*")
 SKIP = {"node_modules", "bin", "obj", ".git", ".venv", "venv", "dist", "build", "target", "docs"}
-SECTIONS = ("responsibility", "interface", "dependencies", "design", "tests")
+SECTIONS = ("responsibility", "interface", "dependencies", "security", "design", "tests")
 
 
 def is_test(name: str, path: Path) -> bool:

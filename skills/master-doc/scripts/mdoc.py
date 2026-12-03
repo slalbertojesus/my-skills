@@ -40,6 +40,9 @@ def expand_includes(md: str, base: Path) -> str:
     def repl(m: re.Match) -> str:
         spec = m.group(2)
         matches = sorted(base.glob(spec)) if any(c in spec for c in "*?[") else [base / spec]
+        is_glob = any(c in spec for c in "*?[")
+        if is_glob and not matches:
+            return f"{m.group(1)}\n_No files match `{spec}` yet._\n{m.group(4)}"
         missing = [p for p in matches if not p.is_file()]
         if not matches or missing:
             sys.exit(f"INCLUDE {spec}: no such file (relative to {base})")
