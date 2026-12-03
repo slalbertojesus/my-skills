@@ -1,0 +1,11 @@
+{
+  "name": "my-skills",
+  "owner": { "name": "slalbertojesus" },
+  "plugins": [
+    {
+      "name": "my-skills",
+      "source": "./",
+      "description": "Cascade development: design-first with UML, test-first (TDD), gated phases, one master doc."
+    }
+  ]
+}
